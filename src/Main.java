@@ -18,7 +18,6 @@ public class Main {
             FileHandler.saveEmployees(startupList);
         }
 
-        // Launch the App starting at the Login Screen
         SwingUtilities.invokeLater(() -> {
             new LoginScreen().setVisible(true);
         });

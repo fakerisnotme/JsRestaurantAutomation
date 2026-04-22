@@ -36,7 +36,7 @@ public class ManagerFloorScreen extends JFrame {
                 String tableID = col + row;
 
                 if (row <= 4 && (col.equals("C") || col.equals("D"))) {
-                    gridPanel.add(new JLabel("")); // Add empty space
+                    gridPanel.add(new JLabel(""));
                 } else {
                     JButton tableButton = createTableButton(tableID);
                     gridPanel.add(tableButton);
@@ -58,7 +58,6 @@ public class ManagerFloorScreen extends JFrame {
 
     private void initializeTables() {
         restaurantTables = new HashMap<>();
-        // Default capacity is 4 seats per table according to Sprint instructions
         String[] columns = {"A", "B", "C", "D", "E", "F"};
         for (int row = 1; row <= 6; row++) {
             for (String col : columns) {
@@ -70,19 +69,16 @@ public class ManagerFloorScreen extends JFrame {
 
     private JButton createTableButton(String tableID) {
         JButton button = new JButton(tableID);
-        button.setBackground(new Color(34, 139, 34)); // Default Green (Ready)
+        button.setBackground(new Color(34, 139, 34));
         button.setForeground(Color.WHITE);
         button.setFont(new Font("Arial", Font.BOLD, 14));
         button.setFocusPainted(false);
-
         button.addActionListener(e -> openTableEditor(tableID));
-
         return button;
     }
 
     private void openTableEditor(String tableID) {
         Table selectedTable = restaurantTables.get(tableID);
-
         String[] options = {"Add Seats", "Join with Another Table", "Cancel"};
         int choice = JOptionPane.showOptionDialog(this,
                 "Table " + tableID + " has " + selectedTable.getCapacity() + " seats.\nWhat would you like to modify?",
@@ -90,7 +86,7 @@ public class ManagerFloorScreen extends JFrame {
                 JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,
                 null, options, options[0]);
 
-        if (choice == 0) { // Add Seats
+        if (choice == 0) {
             String extra = JOptionPane.showInputDialog(this, "How many seats are you adding?");
             if (extra != null && !extra.trim().isEmpty()) {
                 try {
@@ -100,7 +96,7 @@ public class ManagerFloorScreen extends JFrame {
                     JOptionPane.showMessageDialog(this, "Please enter a valid number.");
                 }
             }
-        } else if (choice == 1) { // Join Tables
+        } else if (choice == 1) {
             String otherTable = JOptionPane.showInputDialog(this, "Enter the ID of the table to join with (e.g., B1):");
             if (otherTable != null && restaurantTables.containsKey(otherTable.toUpperCase())) {
                 selectedTable.joinWithTable(otherTable.toUpperCase());
